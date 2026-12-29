@@ -14,7 +14,9 @@ test('renders correctly', () => {
     style: {},
     uri: '',
   };
-  expect(
-    renderer.create(<FastImageLoad {...props} />).toJSON(),
-  ).toMatchSnapshot();
+  let tree: renderer.ReactTestRenderer;
+  renderer.act(() => {
+    tree = renderer.create(<FastImageLoad {...props} />);
+  });
+  expect(tree!.toJSON()).toMatchSnapshot();
 });

@@ -63,7 +63,7 @@ const UserDetails = ({route}: Props) => {
         <Loading />
       ) : (
         [
-          aObj === null ? (
+          aObj == null ? (
             <Text key="Text">{errorMsg}</Text>
           ) : (
             <ScrollView

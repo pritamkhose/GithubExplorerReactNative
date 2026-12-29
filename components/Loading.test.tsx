@@ -9,6 +9,9 @@ jest.mock('react-i18next', () => ({
 }));
 
 test('renders correctly', () => {
-  const tree = renderer.create(<Loading />).toJSON();
-  expect(tree).toMatchSnapshot();
+  let tree: renderer.ReactTestRenderer;
+  renderer.act(() => {
+    tree = renderer.create(<Loading />);
+  });
+  expect(tree!.toJSON()).toMatchSnapshot();
 });

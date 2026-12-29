@@ -17,10 +17,12 @@ import NoInternetModal from './NoInternetModal';
 // });
 
 test('renders correctly show', () => {
-  expect(
-    renderer.create(<NoInternetModal show={true} />).toJSON(),
-  ).toMatchSnapshot();
-  expect(
-    renderer.create(<NoInternetModal show={false} />).toJSON(),
-  ).toMatchSnapshot();
+  let shownTree: renderer.ReactTestRenderer;
+  let hiddenTree: renderer.ReactTestRenderer;
+  renderer.act(() => {
+    shownTree = renderer.create(<NoInternetModal show={true} />);
+    hiddenTree = renderer.create(<NoInternetModal show={false} />);
+  });
+  expect(shownTree!.toJSON()).toMatchSnapshot();
+  expect(hiddenTree!.toJSON()).toMatchSnapshot();
 });

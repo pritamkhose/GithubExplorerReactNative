@@ -21,23 +21,21 @@ jest.mock('axios', () => ({
 }));
 
 // Mock Alert
-jest.mock('react-native', () => {
-  const RN = jest.requireActual('react-native');
-  return {
-    ...RN,
-    Alert: {
-      alert: jest.fn(),
-    },
-  };
-});
+jest.mock('react-native', () => ({
+  Alert: {
+    alert: jest.fn(),
+  },
+}));
 
 describe('HttpClient', () => {
-  beforeEach(() => {
-    jest.clearAllMocks();
+  let mockAxiosInstance;
+
+  beforeAll(() => {
+    require('./HttpClient');
+    mockAxiosInstance = axios.create.mock.results[0].value;
   });
 
   test('should create axios client with correct base URL', () => {
-    const HttpClient = require('./HttpClient').default;
     expect(axios.create).toHaveBeenCalledWith(
       expect.objectContaining({
         baseURL: 'https://api.github.com/',
@@ -46,7 +44,6 @@ describe('HttpClient', () => {
   });
 
   test('should have correct timeout configuration', () => {
-    const HttpClient = require('./HttpClient').default;
     expect(axios.create).toHaveBeenCalledWith(
       expect.objectContaining({
         timeout: 1000 * 10,
@@ -55,7 +52,6 @@ describe('HttpClient', () => {
   });
 
   test('should have correct headers', () => {
-    const HttpClient = require('./HttpClient').default;
     expect(axios.create).toHaveBeenCalledWith(
       expect.objectContaining({
         headers: {
@@ -67,12 +63,10 @@ describe('HttpClient', () => {
   });
 
   test('should add request interceptor', () => {
-    const mockAxios = axios.create();
-    expect(mockAxios.interceptors.request.use).toHaveBeenCalled();
+    expect(mockAxiosInstance.interceptors.request.use).toHaveBeenCalled();
   });
 
   test('should add response interceptor', () => {
-    const mockAxios = axios.create();
-    expect(mockAxios.interceptors.response.use).toHaveBeenCalled();
+    expect(mockAxiosInstance.interceptors.response.use).toHaveBeenCalled();
   });
 });

@@ -35,10 +35,13 @@ describe('LangPopup', () => {
 
   test('calls onClose when cancel is pressed', async () => {
     const onClose = jest.fn();
-    const component = ReactTestRenderer.create(<LangPopup onClose={onClose} />);
+    let component: ReactTestRenderer.ReactTestRenderer;
+    await ReactTestRenderer.act(async () => {
+      component = ReactTestRenderer.create(<LangPopup onClose={onClose} />);
+    });
 
     // Find cancel button and press it (It's the last TouchableOpacity in the list)
-    const touchables = component.root.findAllByType(TouchableOpacity);
+    const touchables = component!.root.findAllByType(TouchableOpacity);
     const cancelButton = touchables[touchables.length - 1];
     await ReactTestRenderer.act(async () => {
       cancelButton.props.onPress();
